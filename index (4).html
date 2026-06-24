@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topographie Mohamedo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0a1628;
+            --secondary: #1e3a5f;
+            --accent: #00d4aa;
+            --accent-dark: #00b894;
+            --gold: #f39c12;
+            --light: #f0f4f8;
+            --card-bg: rgba(255,255,255,0.05);
+            --glass: rgba(255,255,255,0.08);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 18px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10,22,40,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 1.4rem; font-weight: 700;
+            color: white; text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex; gap: 40px; list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7); text-decoration: none;
+            font-weight: 500; font-size: 0.95rem;
+            transition: all 0.3s; position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: ''; position: absolute;
+            bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--accent); transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex; gap: 15px; align-items: center;
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.3s;
+            border: none; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-solid {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-solid:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,212,170,0.3);
+        }
+
+        /* ===== PAGE TRANSITIONS ===== */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: 140px 60px 100px;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0,212,170,0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(30,58,95,0.4) 0%, transparent 50%),
+                var(--primary);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(0,212,170,0.3)"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            position: relative; z-index: 2;
+        }
+
+        .hero-left h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-left p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 40px;
+            line-height: 1.7;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex; gap: 16px; flex-wrap: wrap;
+        }
+
+        .btn-hero {
+            padding: 16px 36px;
+            border-radius: 14px;
+            font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: all 0.3s;
+            border: none; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+
+        .btn-hero-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,212,170,0.4);
+        }
+
+        .btn-hero-secondary {
+            background: var(--glass);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero-secondary:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .hero-stats {
+            display: flex; gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem; font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        .hero-right {
+            display: flex; align-items: center; justify-content: center;
+            perspective: 1000px;
+        }
+
+        .hero-card {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 4/3;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 
+                0 50px 100px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,255,255,0.1);
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.5s;
+        }
+
+        .hero-card:hover {
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+
+        .hero-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 30px;
+            background: rgba(10,22,40,0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-card-overlay h3 {
+            font-size: 1.3rem; margin-bottom: 8px;
+        }
+
+        .hero-card-overlay p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* ===== FEATURES ===== */
+        .features-section {
+            padding: 100px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 70px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem; font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(0,212,170,0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .feature-box i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-box p {
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(0,212,170,0.2);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .service-icon-wrap {
+            width: 70px; height: 70px;
+            background: rgba(0,212,170,0.1);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 1.8rem;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover .service-icon-wrap {
+            background: var(--accent);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem; font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .service-price span {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            font-weight: 400;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 60px;
+            background: linear-gradient(180deg, var(--primary) 0%, #0d1f35 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-section {
+            padding: 120px 60px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+
+        .project-card {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            background: var(--secondary);
+        }
+
+        .project-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,22,40,0.85);
+            display: flex; flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-overlay h3 {
+            font-size: 1.3rem; margin-bottom: 8px;
+            transform: translateY(20px);
+            transition: transform 0.4s 0.1s;
+        }
+
+        .project-overlay p {
+            color: rgba(255,255,255,0.6);
+            transform: translateY(20px);
+            transition: transform 0.4s 0.15s;
+        }
+
+        .project-card:hover .project-overlay h3,
+        .project-card:hover .project-overlay p {
+            transform: translateY(0);
+        }
+
+        .project-tag {
+            position: absolute;
+            top: 20px; left: 20px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .project-placeholder {
+            width: 100%; height: 100%;
+            display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            font-size: 3rem;
+            color: var(--accent);
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-section {
+            padding: 120px 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-size: 2.5rem; font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .contact-info h2 span {
+            color: var(--accent);
+        }
+
+        .contact-info > p {
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .contact-methods {
+            display: flex; flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-method {
+            display: flex; align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+        }
+
+        .contact-method:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(0,212,170,0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-method-icon {
+            width: 50px; height: 50px;
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method-icon.whatsapp { background: rgba(37,211,102,0.15); color: #25d366; }
+        .contact-method-icon.instagram { background: rgba(225,48,108,0.15); color: #e1306c; }
+        .contact-method-icon.email { background: rgba(0,212,170,0.15); color: var(--accent); }
+        .contact-method-icon.phone { background: rgba(243,156,18,0.15); color: var(--gold); }
+        .contact-method-icon.location { background: rgba(231,76,60,0.15); color: #e74c3c; }
+
+        .contact-method-text h4 {
+            font-size: 1.1rem; font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .contact-method-text p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            margin: 0;
+        }
+
+        .contact-form-wrap {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+
+        .contact-form-wrap h3 {
+            font-size: 1.5rem; font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .contact-form-wrap .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem; font-weight: 500;
+            margin-bottom: 10px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(0,212,170,0.05);
+            box-shadow: 0 0 20px rgba(0,212,170,0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem; font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0,212,170,0.3);
+        }
+
+        .map-section {
+            padding: 80px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--primary) 0%, #0d1f35 100%);
+        }
+
+        .map-section h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .map-placeholder {
+            max-width: 1000px;
+            margin: 0 auto;
+            height: 400px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--accent);
+        }
+
+        .map-placeholder p {
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== LOGIN ===== */
+        .login-section {
+            padding: 140px 60px 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(0,212,170,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(30,58,95,0.3) 0%, transparent 50%),
+                var(--primary);
+            position: relative;
+        }
+
+        .login-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(0,212,170,0.2)"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .login-container {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .login-info h2 {
+            font-size: 2.5rem; font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .login-info h2 span {
+            color: var(--accent);
+        }
+
+        .login-info p {
+            color: rgba(255,255,255,0.5);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .login-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-feature {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+        }
+
+        .login-feature i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            width: 40px;
+            text-align: center;
+        }
+
+        .login-feature h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .login-feature p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.4);
+            margin: 0;
+        }
+
+        .login-form-wrap {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+        }
+
+        .login-form-wrap h3 {
+            font-size: 1.5rem; font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .login-form-wrap .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.85rem;
+        }
+
+        .form-options label {
+            display: flex; align-items: center; gap: 8px;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .form-options input[type="checkbox"] {
+            width: 18px; height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .form-options a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .divider {
+            display: flex; align-items: center;
+            gap: 16px;
+            margin: 30px 0;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.85rem;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-login {
+            display: flex; gap: 12px;
+        }
+
+        .social-login-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-login-btn:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .social-login-btn.whatsapp-btn:hover { border-color: #25d366; color: #25d366; }
+        .social-login-btn.instagram-btn:hover { border-color: #e1306c; color: #e1306c; }
+
+        .register-link {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .register-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #070f1a;
+            padding: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            margin-top: 20px;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem; font-weight: 600;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-socials {
+            display: flex; gap: 12px;
+            margin-top: 24px;
+        }
+
+        .footer-socials a {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-socials a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 50px auto 0;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-right { display: none; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .login-container { grid-template-columns: 1fr; }
+            .login-info { text-align: center; }
+            .login-features { max-width: 500px; margin: 0 auto; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 24px; }
+            .nav-links { display: none; }
+            .hero { padding: 120px 24px 80px; }
+            .hero-left h1 { font-size: 2.5rem; }
+            .features-section, .services-section, .projects-section, .contact-section { padding: 80px 24px; }
+            .features-grid, .services-grid, .projects-grid { grid-template-columns: 1fr; }
+            .cta-section { padding: 60px 24px; }
+            .login-section { padding: 120px 24px 80px; }
+            .login-form-wrap { padding: 30px; }
+            .contact-form-wrap { padding: 30px; }
+            .map-section { padding: 60px 24px; }
+            footer { padding: 40px 24px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a class="logo" onclick="navigateTo('home')">
+            <div class="logo-icon"><i class="fas fa-mountain"></i></div>
+            <span>Topographie Mohamedo</span>
+        </a>
+        <ul class="nav-links">
+            <li><a onclick="navigateTo('home')" class="active" data-page="home">Accueil</a></li>
+            <li><a onclick="navigateTo('services')" data-page="services">Services</a></li>
+            <li><a onclick="navigateTo('projects')" data-page="projects">Projets</a></li>
+            <li><a onclick="navigateTo('contact')" data-page="contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a onclick="navigateTo('login')" class="btn-nav btn-outline"><i class="fas fa-sign-in-alt"></i> Connexion</a>
+            <a onclick="navigateTo('login')" class="btn-nav btn-solid"><i class="fas fa-user-plus"></i> Inscription</a>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active">
+        <div class="hero">
+            <div class="hero-grid">
+                <div class="hero-left">
+                    <h1>Topographie & Géomatique de Précision</h1>
+                    <p>Solutions professionnelles pour vos projets de cartographie, levés topographiques et systèmes d'information géographique.</p>
+                    <div class="hero-btns">
+                        <a onclick="navigateTo('services')" class="btn-hero btn-hero-primary">
+                            <i class="fas fa-rocket"></i> Commencer
+                        </a>
+                        <a onclick="navigateTo('projects')" class="btn-hero btn-hero-secondary">
+                            <i class="fas fa-play-circle"></i> Voir nos projets
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3>250+</h3>
+                            <p>Projets réalisés</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>15</h3>
+                            <p>Années d'expérience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>98%</h3>
+                            <p>Clients satisfaits</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-right">
+                    <div class="hero-card">
+                        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800&q=80" alt="Station totale">
+                        <div class="hero-card-overlay">
+                            <h3>Levés Topographiques</h3>
+                            <p>Précision au millimètre près</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="section-header">
+                <h2>Pourquoi nous choisir ?</h2>
+                <p>Des solutions complètes et professionnelles pour tous vos besoins</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-award"></i>
+                    <h3>Expertise Reconnue</h3>
+                    <p>Plus de 15 ans d'expérience dans le domaine de la topographie et de la géomatique au Maroc.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Précision Garantie</h3>
+                    <p>Équipements de dernière génération pour des mesures précises au millimètre près.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-clock"></i>
+                    <h3>Réactivité</h3>
+                    <p>Intervention rapide et livraison dans les délais convenus pour tous vos projets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES PAGE -->
+    <section id="services" class="page-section">
+        <div class="section-header" style="padding-top: 140px;">
+            <h2>Nos Services</h2>
+            <p>Des solutions complètes pour tous vos besoins en géomatique et cartographie</p>
+        </div>
+        <div class="services-section">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Cartes Topographiques</h3>
+                    <p>Création de cartes détaillées avec courbes de niveau et relief précis pour tous types de terrains.</p>
+                    <div class="service-price">À partir de <span>2 500 DH</span></div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fas fa-ruler-combined"></i></div>
+                    <h3>Consultation Géomètre</h3>
+                    <p>Expertise professionnelle pour vos projets d'aménagement, construction et bornage.</p>
+                    <div class="service-price">À partir de <span>1 500 DH</span></div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fas fa-helicopter"></i></div>
+                    <h3>Drones Aériens</h3>
+                    <p>Photogrammétrie et acquisition de données par drones professionnels haute résolution.</p>
+                    <div class="service-price">À partir de <span>5 000 DH</span></div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fas fa-globe-americas"></i></div>
+                    <h3>Systèmes SIG</h3>
+                    <p>Implémentation et gestion de systèmes d'information géographique sur mesure.</p>
+                    <div class="service-price">Sur devis</div>
+                </div>
+            </div>
+        </div>
+        <div class="cta-section">
+            <h2>Besoin d'un service personnalisé ?</h2>
+            <p>Contactez-nous pour obtenir un devis adapté à vos besoins spécifiques.</p>
+            <a onclick="navigateTo('contact')" class="btn-hero btn-hero-primary">
+                <i class="fas fa-paper-plane"></i> Demander un devis
+            </a>
+        </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page-section">
+        <div class="section-header" style="padding-top: 140px;">
+            <h2>Nos Projets</h2>
+            <p>Découvrez nos réalisations les plus récentes en topographie et géomatique</p>
+        </div>
+        <div class="projects-section">
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-map"></i></div>
+                    <span class="project-tag">Topographie</span>
+                    <div class="project-overlay">
+                        <h3>Levée Terrain Agricole</h3>
+                        <p>Cartographie détaillée de 500 hectares à Beni Mellal</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-city"></i></div>
+                    <span class="project-tag">Photogrammétrie</span>
+                    <div class="project-overlay">
+                        <h3>Photogrammétrie Urbaine</h3>
+                        <p>Modélisation 3D d'un quartier entier à Casablanca</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-database"></i></div>
+                    <span class="project-tag">SIG</span>
+                    <div class="project-overlay">
+                        <h3>Système SIG Municipal</h3>
+                        <p>Gestion cadastrale intelligente pour commune de Marrakech</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-road"></i></div>
+                    <span class="project-tag">Topographie</span>
+                    <div class="project-overlay">
+                        <h3>Route Provinciale</h3>
+                        <p>Levé topographique pour 45km de route à Fès</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-home"></i></div>
+                    <span class="project-tag">Bornage</span>
+                    <div class="project-overlay">
+                        <h3>Projet Résidentiel</h3>
+                        <p>Bornage et division de 120 lots à Tanger</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-placeholder"><i class="fas fa-water"></i></div>
+                    <span class="project-tag">Topographie</span>
+                    <div class="project-overlay">
+                        <h3>Barrage et Irrigation</h3>
+                        <p>Étude topographique pour système d'irrigation à Ouarzazate</p>
+                    </div>
+                </div>
+            </div>
+            <div class="load-more">
+                <a onclick="navigateTo('contact')" class="btn-hero btn-hero-secondary">
+                    <i class="fas fa-th-large"></i> Voir tous les projets
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section">
+        <div class="section-header" style="padding-top: 140px;">
+            <h2>Contactez-nous</h2>
+            <p>Disponibles 24/7 pour répondre à toutes vos questions et vous accompagner dans vos projets</p>
+        </div>
+        <div class="contact-section">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2>Parlons de votre <span>projet</span></h2>
+                    <p>Que vous ayez besoin d'un simple levé topographique ou d'une solution SIG complète, notre équipe est là pour vous accompagner.</p>
+
+                    <div class="contact-methods">
+                        <a href="https://wa.me/212770540584" target="_blank" class="contact-method">
+                            <div class="contact-method-icon whatsapp"><i class="fab fa-whatsapp"></i></div>
+                            <div class="contact-method-text">
+                                <h4>WhatsApp</h4>
+                                <p>+212 770-540584 — Réponse rapide 24/7</p>
+                            </div>
+                        </a>
+                        <a href="https://instagram.com/geomappro" target="_blank" class="contact-method">
+                            <div class="contact-method-icon instagram"><i class="fab fa-instagram"></i></div>
+                            <div class="contact-method-text">
+                                <h4>Instagram</h4>
+                                <p>@geomappro — Suivez nos projets en direct</p>
+                            </div>
+                        </a>
+                        <a href="mailto:contact@geomappro.com" class="contact-method">
+                            <div class="contact-method-icon email"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-method-text">
+                                <h4>Email</h4>
+                                <p>contact@geomappro.com — Devis personnalisé</p>
+                            </div>
+                        </a>
+                        <div class="contact-method">
+                            <div class="contact-method-icon phone"><i class="fas fa-phone"></i></div>
+                            <div class="contact-method-text">
+                                <h4>Téléphone</h4>
+                                <p>+212 770-540584 — Lun-Sam 8h-18h</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="contact-method-icon location"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-method-text">
+                                <h4>Adresse</h4>
+                                <p>Casablanca, Maroc — Disponible sur tout le territoire</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap">
+                    <h3><i class="fas fa-paper-plane" style="color:var(--accent);"></i> Envoyer un message</h3>
+                    <p class="subtitle">Remplissez le formulaire ci-dessous et nous vous répondrons sous 24h</p>
+
+                    <form onsubmit="event.preventDefault(); alert('Message envoyé avec succès !'); this.reset();">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Nom complet</label>
+                            <input type="text" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Téléphone</label>
+                            <input type="tel" placeholder="+212 6XX-XXXXXX">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> Message</label>
+                            <textarea placeholder="Décrivez votre projet..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Envoyer le message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="map-section">
+            <h2><i class="fas fa-map-marked-alt" style="color:var(--accent);"></i> Notre Zone d'Intervention</h2>
+            <div class="map-placeholder">
+                <i class="fas fa-map"></i>
+                <p>Intervention sur tout le territoire marocain</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page-section">
+        <div class="login-section">
+            <div class="login-container">
+                <div class="login-info">
+                    <h2>Connectez-vous à votre <span>espace client</span></h2>
+                    <p>Accédez à votre tableau de bord pour suivre vos projets en temps réel, consulter vos documents et communiquer avec notre équipe.</p>
+
+                    <div class="login-features">
+                        <div class="login-feature">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h4>Suivi de projets</h4>
+                                <p>Suivez l'avancement de vos levés en temps réel</p>
+                            </div>
+                        </div>
+                        <div class="login-feature">
+                            <i class="fas fa-file-alt"></i>
+                            <div>
+                                <h4>Documents</h4>
+                                <p>Téléchargez vos rapports et plans topographiques</p>
+                            </div>
+                        </div>
+                        <div class="login-feature">
+                            <i class="fas fa-comments"></i>
+                            <div>
+                                <h4>Messagerie</h4>
+                                <p>Communiquez directement avec votre géomètre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-form-wrap">
+                    <h3><i class="fas fa-user-circle" style="color:var(--accent);"></i> Espace Client</h3>
+                    <p class="subtitle">Connectez-vous pour accéder à vos projets</p>
+
+                    <form onsubmit="event.preventDefault(); alert('Connexion simulée !');">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> Email</label>
+                            <input type="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Mot de passe</label>
+                            <input type="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-options">
+                            <label><input type="checkbox"> Se souvenir de moi</label>
+                            <a href="#">Mot de passe oublié ?</a>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-sign-in-alt"></i> Se connecter
+                        </button>
+                    </form>
+
+                    <div class="divider">ou connectez-vous avec</div>
+
+                    <div class="social-login">
+                        <a href="https://wa.me/212770540584" target="_blank" class="social-login-btn whatsapp-btn" title="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://instagram.com/geomappro" target="_blank" class="social-login-btn instagram-btn" title="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+
+                    <p class="register-link">
+                        Pas encore de compte ? <a href="#">Créer un compte</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" onclick="navigateTo('home')">
+                    <div class="logo-icon"><i class="fas fa-mountain"></i></div>
+                    <span>Topographie Mohamed</span>
+                </a>
+                <p>Experts en topographie, géomatique et systèmes d'information géographique depuis 2010. Votre vision, notre précision.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/geomappro" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/212770540584" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a onclick="navigateTo('services')">Cartes Topographiques</a></li>
+                    <li><a onclick="navigateTo('services')">Levés GPS</a></li>
+                    <li><a onclick="navigateTo('services')">Photogrammétrie</a></li>
+                    <li><a onclick="navigateTo('services')">Systèmes SIG</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Entreprise</h4>
+                <ul>
+                    <li><a onclick="navigateTo('home')">À propos</a></li>
+                    <li><a onclick="navigateTo('projects')">Nos projets</a></li>
+                    <li><a onclick="navigateTo('home')">Équipe</a></li>
+                    <li><a onclick="navigateTo('home')">Carrières</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a onclick="navigateTo('contact')">Demander un devis</a></li>
+                    <li><a onclick="navigateTo('contact')">Support client</a></li>
+                    <li><a onclick="navigateTo('contact')">FAQ</a></li>
+                    <li><a onclick="navigateTo('contact')">Presse</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 GeoMap Pro. Tous droits réservés.</span>
+            <span>Conçu avec <i class="fas fa-heart" style="color:var(--accent);"></i> au Maroc</span>
+        </div>
+    </footer>
+
+    <script>
+        // SPA Navigation
+        function navigateTo(pageId) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show target section
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update active nav link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update page title
+            const titles = {
+                'home': 'Accueil',
+                'services': 'Services',
+                'projects': 'Projets',
+                'contact': 'Contact',
+                'login': 'Connexion'
+            };
+            document.title = (titles[pageId] || 'Accueil') + ' | Topographie Mohamedo';
+        }
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(e) {
+            const page = location.hash.replace('#', '') || 'home';
+            navigateTo(page);
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const page = location.hash.replace('#', '') || 'home';
+            navigateTo(page);
+        });
+    </script>
+</body>
+</html>
